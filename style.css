@@ -1,0 +1,287 @@
+/* ================================
+   COLOR SYSTEM — MAROON × GOLD
+   ================================ */
+
+   :root {
+    --bg: #2A070D;                 /* Dark wine background */
+    --card-bg: #32090f;            /* Card surface */
+    --card-bg-soft: #4d131d;       /* Slight elevation */
+  
+    --text: #F6F1EA;               /* Primary text */
+    --text-muted: #B7AFA6;         /* Secondary text */
+  
+    --accent: #C9A24D;             /* Gold accent */
+    --accent-soft: #E6D3A3;        /* Soft champagne gold */
+  
+    --border: rgba(201, 162, 77, 0.25);
+  }
+  
+  /* ================================
+     BASE
+     ================================ */
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* ================================
+     NAVBAR
+     ================================ */
+  
+     .nav-container {
+        background: linear-gradient(
+          180deg,
+          #dac396,
+          #ffffff
+        );
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(90, 15, 26, 0.35);
+        opacity: 1;
+      }
+      
+  .nav-container img {
+    transition: transform 0.4s ease;
+  }
+  
+  .nav-container img:hover {
+    transform: translateY(-1px) scale(1.03);
+  }
+  .nav-container a {
+    color: #2A0A10;
+  }
+  
+  .nav-container a:hover {
+    color: #4A0E15;
+  }
+
+  /* Offset anchor scroll for fixed navbar */
+section {
+  scroll-margin-top: 120px;
+}
+
+
+  /* =================================
+   GLOBAL BACKGROUND GLOBE (IMAGE)
+   ================================= */
+
+   .bg-globe {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .bg-globe img {
+    width: 1400px;
+    height: auto;
+    opacity: 0.6;                 /* You can increase safely now */
+    filter: contrast(1.1);
+  }
+  
+  .globe-gold-overlay {
+  position: absolute;
+  width: 65vmin;
+  height: 65vmin;
+  max-width: 900px;
+  max-height: 900px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(184, 154, 90, 0.55) 0%,
+    rgba(184, 154, 90, 0.35) 35%,
+    rgba(184, 154, 90, 0.15) 55%,
+    rgba(184, 154, 90, 0.05) 70%,
+    rgba(184, 154, 90, 0.0) 85%
+  );
+
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+
+  
+  
+  
+  
+  /* ================================
+     CARDS / SURFACES
+     ================================ */
+  
+  .bento-card {
+    background: linear-gradient(
+      180deg,
+      var(--card-bg),
+      var(--card-bg-soft)
+    );
+    opacity: 0.8;
+    border: 1px solid var(--border);
+    border-radius: 2.5rem;
+  }
+  
+  .quality-card {
+    background: linear-gradient(
+      180deg,
+      #32090f,
+      #4d131d
+    );
+    opacity: 0.8;
+    border: 1px solid rgba(201, 162, 77, 0.35);
+    border-radius: 3rem;
+    padding: 6rem 4rem;
+    text-align: center;
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 1px rgba(255,255,255,0.03);
+  }
+  
+  /* ================================
+     TYPOGRAPHY
+     ================================ */
+  
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+.care-text{
+    color:#e7caa9;
+}
+  
+  .accent-text {
+    color: var(--accent);
+    font-style: italic;
+  }
+  
+  p {
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  
+  /* ================================
+     BUTTONS
+     ================================ */
+  
+  .accent-btn {
+    background: linear-gradient(
+      135deg,
+      var(--accent),
+      var(--accent-soft)
+    );
+    color: #2A070D;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: all 0.35s ease;
+  }
+  
+  .accent-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(201, 162, 77, 0.4);
+  }
+  
+  /* ================================
+     PRODUCTS
+     ================================ */
+  
+  .product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--border);
+    transition: padding 0.4s ease;
+  }
+  
+  .product-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text);
+    transition: color 0.35s ease;
+  }
+  
+  .product-desc {
+    max-width: 420px;
+    text-align: right;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+  
+  .product-item:hover .product-title {
+    color: var(--accent);
+  }
+  
+  /* ================================
+     HOVER EFFECTS
+     ================================ */
+  
+  .hover-lift {
+    transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+  }
+  
+  /* ================================
+     HERO MASK (FOR GSAP)
+     ================================ */
+  
+  .hero-main {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  
+  /* ================================
+     LINKS
+     ================================ */
+  
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  a:hover {
+    color: var(--accent);
+  }
+  
+  /* ================================
+     FOOTER
+     ================================ */
+  
+  footer {
+    border-top: 1px solid var(--border);
+  }
+  
+  /* ================================
+     RESPONSIVE SAFETY
+     ================================ */
+  
+  @media (max-width: 768px) {
+    .product-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+  
+    .product-desc {
+      text-align: left;
+    }
+  
+    .quality-card {
+      padding: 4rem 2rem;
+    }
+  }
+  
